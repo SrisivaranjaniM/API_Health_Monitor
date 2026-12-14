@@ -141,7 +141,18 @@ The following features were manually tested:
 - Displaying dashboard statistics
 
 The frontend production build and backend startup were also verified.
+## Application Architecture
 
+The application follows a client-server architecture.
+
+- Frontend: React communicates with the backend using REST APIs.
+- Backend: Node.js and Express handle API requests and business logic.
+- Database: MongoDB stores monitor configurations and health-check history.
+- Scheduler: node-cron automatically triggers periodic health checks.
+
+React Client → Express REST API → MongoDB
+
+The backend scheduler independently checks active monitors based on their configured intervals.
 ## Known Limitations
 
 - User authentication and authorization are not implemented.
