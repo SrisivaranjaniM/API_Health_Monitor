@@ -53,7 +53,7 @@ Backend: http://localhost:5000
 
 Helmet, rate limiting, request size limits, URL validation, and disabled redirects.
 
-\## AI-Assisted Development – Code0
+## AI-Assisted Development – Code0
 
 
 
@@ -61,51 +61,93 @@ Code0 (VS Code extension) was used as a development assistant. Its suggestions w
 
 
 
-\### Activity 1: Project Architecture and Security Review
+### Activity 1: Project Architecture and Security Review
 
 
 
-\- \*\*Task:\*\* Reviewed the MERN application architecture, frontend, backend, MongoDB models, API routes, and automatic monitoring scheduler.
+- **Task:** Reviewed the MERN application architecture, frontend, backend, MongoDB models, API routes, and automatic monitoring scheduler.
 
-\- \*\*How Code0 helped:\*\* Explained the project structure and identified potential bugs, performance concerns, and security risks.
+- **How Code0 helped:** Explained the project structure and identified potential bugs, performance concerns, and security risks.
 
-\- \*\*Independent verification:\*\* Checked the project files and used `git status` to confirm that the review did not modify any files.
+- **Independent verification:** Checked the project files and used `git status` to confirm that the review did not modify any files.
 
-\- \*\*Outcome:\*\* Gained a clearer understanding of the architecture and identified areas for improvement.
-
-
-
-\### Activity 2: Frontend API Configuration
+- **Outcome:** Gained a clearer understanding of the architecture and identified areas for improvement.
 
 
 
-\- \*\*Task:\*\* Replaced the hardcoded backend API URL with the Vite environment variable `VITE\_API\_URL`.
-
-\- \*\*How Code0 helped:\*\* Updated the frontend API configuration while preserving the localhost fallback.
-
-\- \*\*Independent verification:\*\* Ran `npm run build` successfully in the client directory.
-
-\- \*\*Outcome:\*\* The frontend can use a configurable backend URL for different environments.
+### Activity 2: Frontend API Configuration
 
 
 
-\### Activity 3: Backend Error Handling
+- **Task:** Replaced the hardcoded backend API URL with the Vite environment variable `VITE_API_URL`.
+
+- **How Code0 helped:** Updated the frontend API configuration while preserving the localhost fallback.
+
+- **Independent verification:** Ran `npm run build` successfully in the client directory.
+
+- **Outcome:** The frontend can use a configurable backend URL for different environments.
 
 
 
-\- \*\*Task:\*\* Improved error handling in `monitorController.js` and `checkController.js`.
-
-\- \*\*How Code0 helped:\*\* Added appropriate HTTP status codes for invalid request payloads and URL validation failures, and generic responses for unexpected server errors.
-
-\- \*\*Independent verification:\*\* Reviewed the Git diff, ran Node.js syntax checks, and started the backend successfully with MongoDB connected.
-
-\- \*\*Outcome:\*\* Improved API error consistency and avoided exposing unexpected internal error messages to clients.
+### Activity 3: Backend Error Handling
 
 
 
-\### Independent Review
+- **Task:** Improved error handling in `monitorController.js` and `checkController.js`.
+
+- **How Code0 helped:** Added appropriate HTTP status codes for invalid request payloads and URL validation failures, and generic responses for unexpected server errors.
+
+- **Independent verification:** Reviewed the Git diff, ran Node.js syntax checks, and started the backend successfully with MongoDB connected.
+
+- **Outcome:** Improved API error consistency and avoided exposing unexpected internal error messages to clients.
+
+
+
+### Independent Review
 
 
 
 Code0 suggestions were not accepted blindly. Changes were inspected, syntax-checked, and tested through the available build and server startup checks.
 
+
+
+
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### API Endpoints
+![API Endpoints](screenshots/api-endpoints.png)
+
+### Monitoring History
+![Monitoring History](screenshots/monitoring-history.png)
+
+### Settings
+![Settings](screenshots/settings.png)
+
+## Testing
+
+The following features were manually tested:
+
+- Creating API monitors
+- Editing existing monitors
+- Running manual health checks
+- Checking UP and DOWN status
+- Pausing and activating monitors
+- Viewing monitoring history
+- Deleting monitors and associated history
+- Rejecting invalid URLs
+- Displaying dashboard statistics
+
+The frontend production build and backend startup were also verified.
+
+## Known Limitations
+
+- User authentication and authorization are not implemented.
+- The monitoring scheduler runs inside the backend process.
+- Multiple backend instances may execute duplicate scheduled checks.
+- Local MongoDB is currently used for development.
+- Production deployment requires a remotely accessible database.
+- URL validation needs additional DNS rebinding protection before public production deployment.
+- Automated test coverage is not yet implemented.
