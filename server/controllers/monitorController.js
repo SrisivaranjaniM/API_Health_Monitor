@@ -7,6 +7,17 @@ const validateUrl = require("../utils/validateUrl");
 // Create monitor
 exports.createMonitor = async (req, res) => {
   try {
+    if (
+      !req.body ||
+      typeof req.body !== "object" ||
+      Array.isArray(req.body)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "A valid monitor payload is required.",
+      });
+    }
+
     const { name, url, method, intervalSeconds } = req.body;
 
     if (
@@ -62,9 +73,19 @@ exports.createMonitor = async (req, res) => {
       data: monitor,
     });
   } catch (error) {
-    return res.status(400).json({
+    if (
+      error instanceof mongoose.Error.ValidationError ||
+      error instanceof mongoose.Error.CastError
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid monitor data.",
+      });
+    }
+
+    return res.status(500).json({
       success: false,
-      message: error.message,
+      message: "Unable to create monitor.",
     });
   }
 };
@@ -125,6 +146,17 @@ exports.updateMonitor = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: "Invalid monitor ID.",
+      });
+    }
+
+    if (
+      !req.body ||
+      typeof req.body !== "object" ||
+      Array.isArray(req.body)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "A valid monitor payload is required.",
       });
     }
 
@@ -237,9 +269,19 @@ exports.updateMonitor = async (req, res) => {
       data: monitor,
     });
   } catch (error) {
-    return res.status(400).json({
+    if (
+      error instanceof mongoose.Error.ValidationError ||
+      error instanceof mongoose.Error.CastError
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid monitor data.",
+      });
+    }
+
+    return res.status(500).json({
       success: false,
-      message: error.message,
+      message: "Unable to update monitor.",
     });
   }
 };

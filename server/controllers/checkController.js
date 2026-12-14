@@ -5,12 +5,14 @@ const Monitor = require("../models/Monitor");
 const Check = require("../models/Check");
 const validateUrl = require("../utils/validateUrl");
 
+class UrlValidationError extends Error {}
+
 // Shared check logic for manual and automatic monitoring
 const checkMonitor = async (monitor) => {
   const validation = await validateUrl(monitor.url);
 
   if (!validation.valid) {
-    throw new Error(validation.message);
+    throw new UrlValidationError(validation.message);
   }
 
   const startTime = Date.now();
@@ -87,9 +89,16 @@ exports.runCheck = async (req, res) => {
       },
     });
   } catch (error) {
+    if (error instanceof UrlValidationError) {
+      return res.status(400).json({
+        success: false,
+        message: error.message,
+      });
+    }
+
     return res.status(500).json({
       success: false,
-      message: error.message || "Health check failed.",
+      message: "Health check failed.",
     });
   }
 };
